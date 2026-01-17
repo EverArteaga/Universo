@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo ✨</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="ui-overlay">
+        <div class="intro" id="intro">
+            <h1>✨ Nuestro Universo del Amor ✨</h1>
+            <p>He creado un universo especial para ti, donde cada planeta representa algo único de nuestra historia juntos.</p>
+            <p>Explora cada planeta haciendo clic en ellos para descubrir mensajes escondidos.</p>
+            <button class="start-btn" onclick="startExperience()">Comenzar el Viaje 🚀</button>
+        </div>
+
+        <div class="instructions hidden" id="instructions">
+            Haz clic en los planetas para descubrir mensajes 💕
+        </div>
+
+        <div class="planet-info" id="planetInfo"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

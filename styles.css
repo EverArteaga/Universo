@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100vh;
+}
+
+/* === OVERLAY UI === */
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* === PANTALLA DE INTRODUCCIÓN === */
+.intro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    pointer-events: all;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    max-width: 500px;
+}
+
+.intro h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ff6b9d, #c06c84, #6c5ce7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.intro p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* === BOTÓN DE INICIO === */
+.start-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.start-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.8);
+}
+
+/* === INFORMACIÓN DEL PLANETA === */
+.planet-info {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 25px 40px;
+    border-radius: 15px;
+    text-align: center;
+    pointer-events: all;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    min-width: 400px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.planet-info.show {
+    opacity: 1;
+}
+
+.planet-info h2 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: #ff6b9d;
+}
+
+.planet-info p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* === INSTRUCCIONES === */
+.instructions {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* === UTILIDADES === */
+.hidden {
+    display: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .intro {
+        padding: 30px;
+        max-width: 90%;
+    }
+    
+    .intro h1 {
+        font-size: 2em;
+    }
+    
+    .intro p {
+        font-size: 1em;
+    }
+    
+    .planet-info {
+        min-width: 90%;
+        padding: 20px;
+    }
+    
+    .planet-info h2 {
+        font-size: 1.5em;
+    }
+    
+    .planet-info p {
+        font-size: 1em;
+    }
+}
