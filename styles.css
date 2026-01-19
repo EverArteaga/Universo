@@ -36,26 +36,29 @@ body {
     text-align: center;
     color: white;
     pointer-events: all;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.9);
     padding: 40px;
     border-radius: 20px;
     border: 2px solid rgba(255, 255, 255, 0.3);
-    max-width: 500px;
+    max-width: 600px;
+    box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
 }
 
 .intro h1 {
     font-size: 2.5em;
     margin-bottom: 20px;
-    background: linear-gradient(45deg, #ff6b9d, #c06c84, #6c5ce7);
+    background: linear-gradient(45deg, #ff6b9d, #c06c84, #6c5ce7, #00d2ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: gradient 3s ease infinite;
 }
 
 .intro p {
     font-size: 1.2em;
     line-height: 1.6;
     margin-bottom: 30px;
+    color: #e0e0e0;
 }
 
 /* === BOTÓN DE INICIO === */
@@ -68,6 +71,7 @@ body {
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s;
+    font-weight: bold;
 }
 
 .start-btn:hover {
@@ -81,7 +85,7 @@ body {
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.9);
+    background: rgba(0, 0, 0, 0.95);
     color: white;
     padding: 25px 40px;
     border-radius: 15px;
@@ -91,6 +95,7 @@ body {
     min-width: 400px;
     opacity: 0;
     transition: opacity 0.5s;
+    backdrop-filter: blur(10px);
 }
 
 .planet-info.show {
@@ -120,11 +125,43 @@ body {
     border-radius: 10px;
     font-size: 0.9em;
     text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* === CONTADOR DE PLANETAS === */
+.planet-counter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    backdrop-filter: blur(5px);
+}
+
+.planet-counter span {
+    font-weight: bold;
+    color: #ff6b9d;
 }
 
 /* === UTILIDADES === */
 .hidden {
     display: none;
+}
+
+/* === ANIMACIONES === */
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 /* === RESPONSIVE === */
@@ -153,5 +190,17 @@ body {
     
     .planet-info p {
         font-size: 1em;
+    }
+
+    .planet-counter {
+        top: 70px;
+        right: 10px;
+        font-size: 0.8em;
+        padding: 10px 15px;
+    }
+
+    .instructions {
+        font-size: 0.8em;
+        padding: 10px 20px;
     }
 }
